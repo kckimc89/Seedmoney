@@ -1,0 +1,17 @@
+SEED MONEY V3.0 MASTER
+1. 기존 앱의 연구일지·백업에서 전체 백업을 먼저 내려받으세요.
+2. 같은 GitHub 저장소(Seedmoney)의 같은 위치에 압축을 푼 파일을 업로드합니다. 기존 localStorage(키 seed-v1)는 변경하지 않았습니다.
+3. https://kckimc89.github.io/Seedmoney/?v=30 에서 실행합니다.
+4. 연구소 홈의 최신 당첨자료 가져오기는 직접 CSV, GitHub 원본 CSV, 앱 내 제공 CSV를 비교합니다. 기존 당첨자료와 불일치하면 보류합니다.
+5. 모든 자료원이 실패하면 동행복권 공식 페이지에서 확인 후 직접 등록, 또는 캐시로지 CSV 직접 다운로드 후 가져오기를 사용하세요.
+6. 외부 연결 제한(CORS 등)을 우회하는 선택적 GitHub 자동 갱신:
+   - refresh_draw_data.py는 저장소 최상위에 업로드합니다.
+   - .github/workflows/refresh-draw-data.yml도 해당 경로에 업로드해야 합니다. 숨김 폴더가 누락되면 GitHub에서 해당 경로의 파일을 직접 생성하고 내용을 붙여 넣습니다.
+   - Actions 탭에서 Update public draw CSV → Run workflow를 선택해 시험합니다.
+   - 저장소에서 Actions 및 contents: write 권한 허용이 필요할 수 있습니다. 권한 설정을 변경하고 싶지 않다면 수동 CSV만 사용하세요.
+   - 작업은 공개된 두 CSV만 갱신/커밋하며 사전연구 기록이나 구매 기록에 접근하지 않습니다.
+   - GitHub Pages 재배포 여부와 별개로 앱은 GitHub 원본 CSV를 직접 확인합니다. 공개 저장소이어야 원본 CSV를 로그인 없이 가져올 수 있습니다.
+   - 작성 시점에 워크플로우의 실제 GitHub 실행 및 외부 CSV 응답은 확인하지 못했습니다. 실행 후 Actions 결과와 앱 갱신 진단을 확인하세요.
+7. 연구일지·백업의 복원은 기존 기록을 삭제하지 않고 병합합니다. 동일 회차 자료나 사전 확정 기록의 충돌은 전체 복원을 보류합니다.
+8. 자료 출처: 캐시로지 https://cashlogy.kr/lotto/excel, https://cashlogy.kr/lotto/pension/excel (CC BY 4.0). 동행복권 공개자료를 집계한 제3자 자료입니다. 공식 원본 대조 필요.
+9. 공정한 추첨에서 예측 우위는 입증되지 않았습니다. 실증 기록의 로컬 SHA-256은 외부 시점 인증을 대신하지 않습니다.
