@@ -1,0 +1,31 @@
+name: Update public draw CSV
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * 4,5,6,0'
+permissions:
+  contents: write
+concurrency:
+  group: seed-public-csv-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and append public CSV
+        id: refresh
+        continue-on-error: true
+        run: python3 refresh_draw_data.py
+      - name: Commit only changed public CSV
+        run: |
+          git add -- cashlogy-lotto-all.csv cashlogy-pension720-all.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "seed-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Append validated public draw results"
+          git push
+      - name: Flag source failures
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1
